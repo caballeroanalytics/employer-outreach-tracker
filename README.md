@@ -99,6 +99,48 @@ Employer names are placeholders. Real employer data has been removed.
 
 ---
 
+## Run It
+
+```
+pip install -r requirements.txt
+python scripts/clean_and_flag.py --as-of 2025-04-10
+python scripts/export_for_powerbi.py
+```
+
+`clean_and_flag.py` standardizes the raw tracker export (mixed status spellings, mixed date formats), calculates days since last contact, and flags overdue follow-ups. `export_for_powerbi.py` builds the tables the dashboard reads:
+
+| File | Feeds |
+|---|---|
+| `employers.csv` | Fact table, one row per employer and program |
+| `pipeline_funnel.csv` | Pipeline Funnel (each employer counted once, at its furthest stage) |
+| `program_coverage.csv` | Program Alignment (confirmed partners per program, gap flag) |
+| `followup_priority.csv` | Follow-Up Priority List |
+| `activity_by_week.csv` | Outreach Activity Timeline |
+
+Drop `--as-of` to evaluate follow-ups as of today.
+
+---
+
+## Files
+
+```
+employer-outreach-tracker/
+├── config.py                     # status mapping, stage order, follow-up threshold, program list
+├── data/sample_tracker.csv       # sample export with placeholder employers
+├── scripts/
+│   ├── clean_and_flag.py         # standardize, calculate days since contact, flag
+│   └── export_for_powerbi.py     # funnel, coverage, priority, and activity tables
+└── requirements.txt
+```
+
+---
+
+## About This Code
+
+The original tracker ran on a work Google Sheet and Power BI report, and that code is no longer available. This repo rebuilds the processing layer with sample data in place of real employer records. The results below come from the original workflow.
+
+---
+
 ## Results
 
 - **50+ employer contacts** tracked across multiple technical programs in one system
